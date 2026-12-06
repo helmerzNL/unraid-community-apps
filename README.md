@@ -9,7 +9,7 @@
 
 **The self-hosted apps of helmerzNL and Flux76, and the 3D-print tools Spoolman and HaspelSync, ready to install from the Unraid app store.**
 
-Templates for the [Unraid](https://unraid.net) Community Applications store: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map and NAS Storage Analyzer, and Spoolman and HaspelSync (made by others, packaged here), each as a stable and a beta app that run side by side.
+Templates for the [Unraid](https://unraid.net) Community Applications store: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map and NAS Storage Analyzer, and Spoolman and HaspelSync (made by others, packaged here), each as a stable and a beta app that run side by side.
 
 🇬🇧 **English** · 🇳🇱 [Nederlands](README.nl.md)
 
@@ -39,6 +39,7 @@ Templates for the [Unraid](https://unraid.net) Community Applications store: Dis
     <td align="center" valign="top" width="20%"><a href="https://github.com/helmerzNL/NAS-Storage-Analyzer"><img src="icons/nas-storage-analyzer.png" width="72" alt=""><br><b>NAS Storage Analyzer</b></a><br><sub>Read-only storage analysis of your shares</sub></td>
   </tr>
   <tr>
+    <td align="center" valign="top" width="20%"><a href="https://github.com/helmerzNL/HitRadar"><img src="icons/hitradar.png" width="72" alt=""><br><b>HitRadar</b></a><br><sub>Music charts, imports and analyses</sub></td>
     <td align="center" valign="top" width="20%"><a href="https://github.com/Donkie/Spoolman"><img src="icons/spoolman.png" width="72" alt=""><br><b>Spoolman</b></a><br><sub>Inventory of your filament spools (by Donkie)</sub></td>
     <td align="center" valign="top" width="20%"><a href="https://github.com/Rdiger-36/HaspelSync"><img src="icons/haspelsync.png" width="72" alt=""><br><b>HaspelSync</b></a><br><sub>Bambu Lab AMS in step with Spoolman (by Rdiger-36)</sub></td>
   </tr>
@@ -73,7 +74,7 @@ coming without touching your stable installation.
 
 ## Features
 
-- **Seven apps in one place**: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map and NAS Storage Analyzer, plus Spoolman and HaspelSync for your
+- **Eight apps in one place**: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map and NAS Storage Analyzer, plus Spoolman and HaspelSync for your
   3D printer, all in the store as *Helmer's Repository*. Spoolman and HaspelSync are made by others; this repository only packages them.
 - **Stable and beta side by side**: every beta has its own name, app data folder and port, so both run at the same time.
 - **Few fields to fill in**: sensible defaults, required fields only where an app cannot do without, and every secret masked in the form.
@@ -87,6 +88,8 @@ coming without touching your stable installation.
 
 | App | What it does | Image | Port | App data |
 |---|---|---|---|---|
+| [**HitRadar**](templates/hitradar.xml) | Music charts, bulk imports and saved analyses | `ghcr.io/helmerznl/hitradar:latest` | 7272 | `/mnt/cache/appdata/hitradar` |
+| [**HitRadar (beta)**](templates/hitradar-beta.xml) | The development version | `ghcr.io/helmerznl/hitradar:beta` | 7273 | `/mnt/cache/appdata/hitradar-beta` |
 | [**DiscVault**](templates/discvault.xml) | Manager for your 4K UHD, Blu-ray and DVD collection (installs the DiscVault launcher, see [Architecture](#architecture)) | `ghcr.io/helmerznl/discvault-launcher:latest` | 6080 | `/mnt/user/appdata/discvault`, `discvault-postgres`, `discvault-launcher` |
 | [**DiscVault (beta)**](templates/discvault-beta.xml) | The development version | `ghcr.io/helmerznl/discvault-launcher:beta` | 6081 | `/mnt/user/appdata/discvault-beta`, `discvault-beta-postgres`, `discvault-beta-launcher` |
 | [**3D Print Pricing**](templates/printpricing.xml) | Cost price calculator and inventory for a 3D-print business | `ghcr.io/flux76hq/3dprint_pricing:latest` | 6280 | `/mnt/cache/appdata/printpricing` |
@@ -141,6 +144,7 @@ Everything is set in the template form, where every field explains itself. What 
 
 | App | Required | Worth knowing |
 |---|---|---|
+| HitRadar | Local **App data**, **Public HTTPS origin** (`HITRADAR_ORIGIN`) and **First owner setup code** (`HITRADAR_SETUP_CODE`, generate with `openssl rand -hex 32`) | Passkeys and MCP require the configured HTTPS hostname, not an IP or subpath. MCP is read-only. The container runs as `nobody:users` (99:100); no privileged mode or Docker socket. `/healthz` checks health, `/api/version` reports the build. Back up the full folder while stopped, or use HitRadar's browser ZIP backups. |
 | DiscVault | The folders (the defaults are fine) and **Timezone** (`TZ`) | For passkeys: **Passkey domain** (`RP_ID`) and **Passkey addresses** (`RP_ORIGINS`); empty means localhost, which only works on the server itself. **Password sign-in** (`LEGACY_AUTH_ENABLED`) is opt-in. Left empty, the PostgreSQL password and the JWT secret are made by the launcher on the first start, in `/config/stack.env`. The launcher does not pass the `DISCVAULT_OIDC_*` variables on yet, so the template does not offer OpenID Connect. Nor does it pass on `DISCVAULT_INSTALLATION_COUNT` (the anonymous daily report that the server is running): the owner turns it off in the app, with **Count this server** under *Preferences > Collectors > Anonymous installation count*. |
 | 3D Print Pricing | **App data** on a local disk (see [Data and backups](#data-and-backups)), **Setup code** (`SETUP_CODE`) and **Session secret** (`SESSION_SECRET`). Both have no default: make them with `openssl rand -hex 8` and `openssl rand -hex 32` | For passkeys: `RP_ID` and `RP_ORIGINS`. Push notifications need a VAPID key pair; the field explains how to make one. |
 | MealieShopper | **App data** on a local disk (see [Data and backups](#data-and-backups)) | Every other field is optional: on the first start the app guides you through security and the links with Mealie. A Mealie link made in the app takes precedence over the fields. Under *Show more settings*: the start hour and window of the offers run (since 4.33.0 empty means a different time every day between 07:30 and 09:00; an installation from before keeps its `5` until you clear the field), the AH price index, fetching product photos ahead, recipes from the offers, how long you stay logged in, the audit log, SQLite (WAL and mmap) and telemetry, each on the app's own default. |
@@ -323,3 +327,6 @@ The templates and the apps are free. If they are useful to you, a coffee keeps t
 <div align="center">
 <sub>Made with ❤️ in the Netherlands by <a href="https://flux76.com">Flux76</a></sub>
 </div>
+- **HitRadar**: set a public HTTPS origin with a hostname and a random setup code of at least 32 characters.
+  Send your reverse proxy to the backend port, then open the configured HTTPS address to register a passkey.
+  The WebUI shortcut points only to the HTTP backend. The local appdata folder must be writable by UID/GID 99:100.

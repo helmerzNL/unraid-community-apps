@@ -20,7 +20,7 @@ class RepositoryTest(unittest.TestCase):
     def test_every_app_has_a_stable_and_a_beta_template(self):
         names = {path.stem for path in (ROOT / "templates").glob("*.xml")}
         self.assertEqual(names, {"discvault", "discvault-beta", "doorbell-map", "doorbell-map-beta", "mealieshopper", "mealieshopper-beta", "nas-storage-analyzer", "nas-storage-analyzer-beta", "printpricing", "printpricing-beta",
-                                 "spoolman", "spoolman-beta", "haspelsync", "haspelsync-beta"})
+                                 "spoolman", "spoolman-beta", "haspelsync", "haspelsync-beta", "hitradar", "hitradar-beta"})
 
     def test_beta_matches_stable(self):
         self.assertEqual(derive_beta.differences(), [])
