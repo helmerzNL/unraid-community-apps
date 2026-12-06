@@ -9,7 +9,7 @@
 
 **De zelf te hosten apps van helmerzNL en Flux76, en de 3D-printtools Spoolman en HaspelSync, klaar om te installeren uit de app-store van Unraid.**
 
-Templates voor de [Unraid](https://unraid.net) Community Applications-store: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map en NAS Storage Analyzer, en Spoolman en HaspelSync (door anderen gemaakt, hier verpakt), elk als stabiele en als beta-app die naast elkaar draaien.
+Templates voor de [Unraid](https://unraid.net) Community Applications-store: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map en NAS Storage Analyzer, en Spoolman en HaspelSync (door anderen gemaakt, hier verpakt), elk als stabiele en als beta-app die naast elkaar draaien.
 
 🇳🇱 **Nederlands** · 🇬🇧 [English](README.md)
 
@@ -73,7 +73,7 @@ proberen wat eraan komt zonder aan je stabiele installatie te komen.
 
 ## Wat kan het?
 
-- **Zeven apps op één plek**: DiscVault, 3D Print Pricing, MealieShopper, Doorbell Map en NAS Storage Analyzer, plus Spoolman en HaspelSync voor je
+- **Acht apps op één plek**: DiscVault, 3D Print Pricing, MealieShopper, HitRadar, Doorbell Map en NAS Storage Analyzer, plus Spoolman en HaspelSync voor je
   3D-printer, allemaal in de store als *Helmer's Repository*. Spoolman en HaspelSync zijn door anderen gemaakt; deze repository verpakt ze alleen.
 - **Stabiel en beta naast elkaar**: elke beta heeft een eigen naam, data-map en poort, zodat beide tegelijk draaien.
 - **Weinig in te vullen**: verstandige standaardwaarden, verplichte velden alleen waar een app niet zonder kan, en elk geheim gemaskeerd in
@@ -85,6 +85,13 @@ proberen wat eraan komt zonder aan je stabiele installatie te komen.
 - **Jij houdt de regie**: elke app draait in een eigen container en bewaart zijn gegevens in een eigen appdata-map.
 
 ## De apps
+
+HitRadar verzamelt muziekhitlijsten met bulkimports, opgeslagen analyses en
+alleen-lezen MCP. Installeer [HitRadar](templates/hitradar.xml) op poort 7272
+met `/mnt/cache/appdata/hitradar`, of [HitRadar (beta)](templates/hitradar-beta.xml)
+op 7273 met `/mnt/cache/appdata/hitradar-beta`. Beide gebruiken de gepubliceerde
+`ghcr.io/helmerznl/hitradar`-image, respectievelijk `latest` en `beta`.
+Dit zijn hostpoorten; web en MCP gebruiken in beide containers poort 7272.
 
 | App | Wat het doet | Image | Poort | Data-map |
 |---|---|---|---|---|
@@ -121,6 +128,15 @@ Download het XML-bestand dat je wilt uit [`templates/`](templates) naar `/boot/c
 Unraid-server, kies daarna op het tabblad **Docker** *Add Container* en kies de template in de lijst *Template*.
 
 ### Eerste start
+
+Voor **HitRadar** zijn een eigen HTTPS-adres met hostnaam en een willekeurige
+setupcode van minstens 32 tekens verplicht. Maak de code met `openssl rand -hex 32`.
+Laat je reverse proxy naar de backendpoort doorsturen en registreer je passkey
+via het ingestelde HTTPS-adres, niet via de HTTP-WebUI-snelkoppeling.
+De lokale data-map moet schrijfbaar zijn voor UID/GID 99:100; de container
+draait zonder root, privileged mode of Docker-socket. `/healthz` controleert
+de gezondheid; `/api/version` toont versie en build. Maak een kopie van de
+volledige map terwijl de app gestopt is, of gebruik HitRadar's ZIP-backups.
 
 - **DiscVault**: de eerste start duurt een paar minuten, terwijl de launcher de images ophaalt en de database aanmaakt. Doorloop daarna de
   onboarding en maak je passkey (of, met wachtwoordinlog aan, je gebruikersnaam, wachtwoord en authenticator-app).

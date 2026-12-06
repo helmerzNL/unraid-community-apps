@@ -1,4 +1,14 @@
 {
+  "hitradar": {
+    "app_repo": "helmerzNL/HitRadar",
+    "image": "ghcr.io/helmerznl/hitradar",
+    "beta_env": "HITRADAR_TAG",
+    "local_disk_data": true,
+    "versions": {
+      "stable": {"tag": "^v(\\d+\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/hitradar:v{version}"},
+      "beta": {"tag": "^v(\\d+\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/hitradar:beta", "branch": "beta"}
+    }
+  },
   "discvault": {
     "app_repo": "helmerzNL/DiscVault",
     "image": "ghcr.io/helmerznl/discvault-launcher",

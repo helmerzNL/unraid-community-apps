@@ -72,13 +72,13 @@ class SyncTest(unittest.TestCase):
             path.write_text(derive_beta.CHANGES.sub("", path.read_text(encoding="utf-8")), encoding="utf-8")
         self.record("doorbell-map", sv.entry("1.0.34", "helmerzNL/Doorbell-Map", {}))
         self.record("doorbell-map-beta", sv.entry("1.0.34-beta.202611031626", "helmerzNL/Doorbell-Map", {}, {"created": "2026-11-03T16:26:00Z"}, "1.0.34"))
-        self.tags = {"helmerzNL/DiscVault": ["v26.10.17"], "helmerzNL/Doorbell-Map": ["v1.0.34", "v1.0.35"],
+        self.tags = {"helmerzNL/HitRadar": ["v1.0.0"], "helmerzNL/DiscVault": ["v26.10.17"], "helmerzNL/Doorbell-Map": ["v1.0.34", "v1.0.35"],
                      "helmerzNL/MealieShopper": ["v2.94.1", "v2.98.0-beta"], "Flux76HQ/3dprint_pricing": ["v0.26.23"],
                      "helmerzNL/NAS-Storage-Analyzer": ["v0.2.1"], "Donkie/Spoolman": ["v0.27.1"], "Rdiger-36/HaspelSync": ["v1.3.7"]}
-        self.published = {"ghcr.io/helmerznl/discvault:26.10.17", "ghcr.io/helmerznl/doorbell-map:v1.0.35", "ghcr.io/helmerznl/mealieshopper:2.94.1",
+        self.published = {"ghcr.io/helmerznl/hitradar:v1.0.0", "ghcr.io/helmerznl/discvault:26.10.17", "ghcr.io/helmerznl/doorbell-map:v1.0.35", "ghcr.io/helmerznl/mealieshopper:2.94.1",
                           "ghcr.io/helmerznl/mealieshopper:2.98.0-beta", "ghcr.io/flux76hq/3dprint_pricing:0.26.23",
                           "ghcr.io/helmerznl/nas-storage-analyzer-aio:0.2.1", "ghcr.io/donkie/spoolman:0.27.1", "ghcr.io/rdiger-36/haspelsync:1.3.7"}
-        self.builds = {"ghcr.io/helmerznl/discvault:beta": "2026-11-04T08:00:00Z", "ghcr.io/helmerznl/doorbell-map:beta": "2026-11-04T09:15:00Z",
+        self.builds = {"ghcr.io/helmerznl/hitradar:beta": "2026-12-06T02:13:00Z", "ghcr.io/helmerznl/discvault:beta": "2026-11-04T08:00:00Z", "ghcr.io/helmerznl/doorbell-map:beta": "2026-11-04T09:15:00Z",
                        "ghcr.io/flux76hq/3dprint_pricing:beta": "2026-11-04T10:30:00Z",
                        "ghcr.io/helmerznl/nas-storage-analyzer-aio:beta": "2026-11-05T13:00:00Z",
                        "ghcr.io/donkie/spoolman:edge": "2026-11-05T14:00:00Z", "ghcr.io/rdiger-36/haspelsync:dev": "2026-11-05T15:00:00Z"}
@@ -101,6 +101,17 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(sv.recorded(self.template("doorbell-map-beta")), "1.0.35-beta.202611040915")
         self.assertEqual(sv.recorded(self.template("mealieshopper-beta")), "2.98.0-beta")
         self.assertEqual(sv.recorded(self.template("printpricing-beta")), "0.26.23-beta.202611041030")
+
+    def test_hitradar_waits_for_versioned_image_and_records_beta_build(self):
+        self.tags["helmerzNL/HitRadar"] = ["v1.0.0"]
+        self.published.discard("ghcr.io/helmerznl/hitradar:v1.0.0")
+        report = self.run_sync()
+        self.assertTrue(any("hitradar: 1.0.0 is released, but the image ghcr.io/helmerznl/hitradar:v1.0.0" in line for line in report))
+        self.published.add("ghcr.io/helmerznl/hitradar:v1.0.0")
+        self.builds["ghcr.io/helmerznl/hitradar:beta"] = "2026-12-06T02:13:00Z"
+        self.run_sync()
+        self.assertEqual(sv.recorded(self.template("hitradar")), "1.0.0")
+        self.assertEqual(sv.recorded(self.template("hitradar-beta")), "1.0.0-beta.202612060213")
 
     def test_the_beta_templates_still_match_after_a_sync(self):
         self.run_sync()
