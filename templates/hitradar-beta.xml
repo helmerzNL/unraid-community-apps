@@ -18,7 +18,11 @@
   <ExtraParams>--user 99:100 --stop-timeout=60</ExtraParams>
   <PostArgs/>
   <Date>2026-12-06</Date>
-  <Changes>### 1.0.0-beta.202612061139
+  <Changes>### 1.0.2-beta.202612062325
+- Beta build of 2026-12-06 23:25 UTC, after release 1.0.2. / Beta-build van 2026-12-06 23:25 UTC, na release 1.0.2.
+- What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/HitRadar/commits/beta
+
+### 1.0.0-beta.202612061139
 - Beta build of 2026-12-06 11:39 UTC, after release 1.0.0. / Beta-build van 2026-12-06 11:39 UTC, na release 1.0.0.
 - What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/HitRadar/commits/beta
 

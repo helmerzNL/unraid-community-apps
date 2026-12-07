@@ -17,7 +17,11 @@
   <ExtraParams>--user 99:100 --stop-timeout=60</ExtraParams>
   <PostArgs/>
   <Date>2026-12-06</Date>
-  <Changes>### 1.0.0
+  <Changes>### 1.0.2
+- Version 1.0.2 of the app. / Versie 1.0.2 van de app.
+- Release notes / release-teksten: https://github.com/helmerzNL/HitRadar/releases/tag/v1.0.2
+
+### 1.0.0
 - First stable release: chart imports, library, analyses, backups and read-only MCP. / Eerste stabiele release: hitlijstimports, bibliotheek, analyses, backups en alleen-lezen MCP.
 - Release notes / releasenotes: https://github.com/helmerzNL/HitRadar/releases/tag/v1.0.0</Changes>
   <MinVer>6.12.0</MinVer>
