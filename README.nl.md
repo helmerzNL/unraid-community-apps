@@ -131,12 +131,16 @@ Unraid-server, kies daarna op het tabblad **Docker** *Add Container* en kies de 
 
 Voor **HitRadar** zijn een eigen HTTPS-adres met hostnaam en een willekeurige
 setupcode van minstens 32 tekens verplicht. Maak de code met `openssl rand -hex 32`.
-Laat je reverse proxy naar de backendpoort doorsturen en registreer je passkey
-via het ingestelde HTTPS-adres, niet via de HTTP-WebUI-snelkoppeling.
+Laat je reverse proxy naar de backendpoort doorsturen en open het ingestelde
+HTTPS-adres, niet de HTTP-WebUI-snelkoppeling. Kies daar een aanmeldmethode:
+een passkey, gebruikersnaam en wachtwoord met authenticator-MFA
+(`HITRADAR_PASSWORD_ENABLED`), of OpenID Connect. OIDC stel je in de
+setupwizard in, of met de optionele terugvaloptie `HITRADAR_OIDC_*`.
 De lokale data-map moet schrijfbaar zijn voor UID/GID 99:100; de container
 draait zonder root, privileged mode of Docker-socket. `/healthz` controleert
 de gezondheid; `/api/version` toont versie en build. Maak een kopie van de
-volledige map terwijl de app gestopt is, of gebruik HitRadar's ZIP-backups.
+volledige map, met `auth.key`, terwijl de app gestopt is. HitRadar's
+ZIP-backups bevatten alleen hitlijstgegevens, geen accounts.
 
 - **DiscVault**: de eerste start duurt een paar minuten, terwijl de launcher de images ophaalt en de database aanmaakt. Doorloop daarna de
   onboarding en maak je passkey (of, met wachtwoordinlog aan, je gebruikersnaam, wachtwoord en authenticator-app).
