@@ -18,8 +18,8 @@
       "DISCVAULT_NETWORK": "discvault-beta-stack"
     },
     "versions": {
-      "stable": {"tag": "^v(26\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/discvault:{version}"},
-      "beta": {"tag": "^v(26\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/discvault:beta", "branch": "release/v26-beta"}
+      "stable": {"tag": "^v((?:2[6-9]|[3-9]\\d)\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/discvault:{version}"},
+      "beta": {"tag": "^v((?:2[6-9]|[3-9]\\d)\\.\\d+\\.\\d+)$", "image": "ghcr.io/helmerznl/discvault:beta", "branch": "beta"}
     }
   },
   "doorbell-map": {
