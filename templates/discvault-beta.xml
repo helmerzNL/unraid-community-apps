@@ -18,7 +18,11 @@
   <ExtraParams/>
   <PostArgs/>
   <Date>2026-10-28</Date>
-  <Changes>### 27.1.8-beta.202612220153
+  <Changes>### 27.1.8-beta.202612230004
+- Beta build of 2026-12-23 00:04 UTC, after release 27.1.8. / Beta-build van 2026-12-23 00:04 UTC, na release 27.1.8.
+- What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/DiscVault/compare/v27.1.8...f356796ca995413293df7e9be92bc5e09c8356ab
+
+### 27.1.8-beta.202612220153
 - Beta build of 2026-12-22 01:53 UTC, after release 27.1.8. / Beta-build van 2026-12-22 01:53 UTC, na release 27.1.8.
 - What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/DiscVault/compare/v27.1.8...488e6455a49b1e619fc8688af8eb96322c0d0cff
 
@@ -52,11 +56,7 @@
 
 ### 27.0.0-beta.202612151340
 - Beta build of 2026-12-15 13:40 UTC, after release 27.0.0. / Beta-build van 2026-12-15 13:40 UTC, na release 27.0.0.
-- What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/DiscVault/compare/v27.0.0...98f2d916e80153d34a0152b78d1bbbbd03fd5a1e
-
-### 27.0.0-beta.202612142255
-- Beta build of 2026-12-14 22:55 UTC, after release 27.0.0. / Beta-build van 2026-12-14 22:55 UTC, na release 27.0.0.
-- What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/DiscVault/compare/v27.0.0...455a12056a8feb9d289e1e871ce159b24a913c39</Changes>
+- What changed since that release / wat er sinds die release veranderde: https://github.com/helmerzNL/DiscVault/compare/v27.0.0...98f2d916e80153d34a0152b78d1bbbbd03fd5a1e</Changes>
   <MinVer>6.12.0</MinVer>
   <Config Name="Release channel" Target="DISCVAULT_CHANNEL" Default="beta|latest|auto|manual" Mode="" Description="Which DiscVault release to run: latest (production), beta, auto (the channel built into this launcher image) or manual (the image below). / Welke DiscVault-release draait." Type="Variable" Display="always" Required="true" Mask="false">beta</Config>
   <Config Name="DiscVault image (manual channel only)" Target="DISCVAULT_IMAGE" Default="auto" Mode="" Description="Only used when the release channel is manual: a tag such as v26.10.17 or a full image reference; digest pinning is supported (ghcr.io/helmerznl/discvault:beta@sha256:DIGEST) and turns automatic updates off. / Alleen bij kanaal manual." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
