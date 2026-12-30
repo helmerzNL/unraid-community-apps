@@ -18,7 +18,11 @@
   <ExtraParams>--user 99:100</ExtraParams>
   <PostArgs/>
   <Date>2026-11-23</Date>
-  <Changes>### 1.4.2-beta.202612210932
+  <Changes>### 1.4.3-beta.202612210932
+- Beta build of 2026-12-21 09:32 UTC, after release 1.4.3. / Beta-build van 2026-12-21 09:32 UTC, na release 1.4.3.
+- What changed since that release / wat er sinds die release veranderde: https://github.com/Rdiger-36/HaspelSync/compare/v1.4.3...37004e9b0f444bab7ecab8c0d00b2edbcfe1f73a
+
+### 1.4.2-beta.202612210932
 - Beta build of 2026-12-21 09:32 UTC, after release 1.4.2. / Beta-build van 2026-12-21 09:32 UTC, na release 1.4.2.
 - What changed since that release / wat er sinds die release veranderde: https://github.com/Rdiger-36/HaspelSync/compare/v1.4.2...37004e9b0f444bab7ecab8c0d00b2edbcfe1f73a
 
