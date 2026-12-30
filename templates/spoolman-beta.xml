@@ -18,7 +18,11 @@
   <ExtraParams/>
   <PostArgs/>
   <Date>2026-11-23</Date>
-  <Changes>### 0.27.1-beta.202612170912
+  <Changes>### 0.27.1-beta.202612301017
+- Beta build of 2026-12-30 10:17 UTC, after release 0.27.1. / Beta-build van 2026-12-30 10:17 UTC, na release 0.27.1.
+- What changed since that release / wat er sinds die release veranderde: https://github.com/Donkie/Spoolman/compare/v0.27.1...b6f64589a6b8bb6051b167a1ab4e78225d902c0f
+
+### 0.27.1-beta.202612170912
 - Beta build of 2026-12-17 09:12 UTC, after release 0.27.1. / Beta-build van 2026-12-17 09:12 UTC, na release 0.27.1.
 - What changed since that release / wat er sinds die release veranderde: https://github.com/Donkie/Spoolman/compare/v0.27.1...5d05a4111c6dae5b45ced6d1aea551a1f3c05621
 
